@@ -24,6 +24,11 @@ jobs:
         run: cd tools/verbier && { npm run -s images -- --live serve-handler:6.0.2 --next serve-handler:6.0.3 --against 6.0.2 --json "$RUNNER_TEMP/recording-only.json" || test -s "$RUNNER_TEMP/recording-only.json"; }
       - name: With the requests Claude wrote for this change
         run: cd tools/verbier && { npm run -s images -- --live serve-handler:6.0.2 --next serve-handler:6.0.3 --aimed ../../verbier/aimed.json --against 6.0.2 --json "$RUNNER_TEMP/aimed.json" || test -s "$RUNNER_TEMP/aimed.json"; }
+      # Added after the first run: the same requests, with a later Verbier that describes reordered lists.
+      - uses: actions/checkout@v7
+        with: { repository: pantalldev/verbier, ref: dae240c7376415b14fcd25ba7eaabf2eab24c1e4, path: tools/later }
+      - name: Same requests, clearer report
+        run: cd tools/later && { npm run -s images -- --live serve-handler:6.0.2 --next serve-handler:6.0.3 --aimed ../../verbier/aimed.json --against 6.0.2 --json "$RUNNER_TEMP/aimed-clearer-report.json" || test -s "$RUNNER_TEMP/aimed-clearer-report.json"; }
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: results, path: "${{ runner.temp }}/*.json", if-no-files-found: ignore }
