@@ -1,0 +1,29 @@
+name: Test
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { repository: pantalldev/verbier, ref: 14cce10a12c179ea1b3199b38c2f107e8b28bfbd, path: tools/verbier }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: Build both versions
+        run: for v in 6.0.2 6.0.3; do docker build -q --build-arg VERSION=$v -t serve-handler:$v . & done; wait; docker image inspect serve-handler:6.0.2 serve-handler:6.0.3 > /dev/null
+      - name: Show which images have the bug
+        run: for v in 6.0.2 6.0.3; do ./confirm.sh serve-handler:$v; done
+      # Exit code 1 means Verbier would block the release, which is a valid result here.
+      - name: Compare 6.0.2 with itself
+        run: cd tools/verbier && npm run -s images -- --live serve-handler:6.0.2 --next serve-handler:6.0.2 --aimed ../../verbier/aimed.json --against 6.0.2 --json "$RUNNER_TEMP/6.0.2-to-itself.json"
+      - name: Every address once
+        run: cd tools/verbier && { npm run -s images -- --live serve-handler:6.0.2 --next serve-handler:6.0.3 --against 6.0.2 --json "$RUNNER_TEMP/recording-only.json" || test -s "$RUNNER_TEMP/recording-only.json"; }
+      - name: With the requests Claude wrote for this change
+        run: cd tools/verbier && { npm run -s images -- --live serve-handler:6.0.2 --next serve-handler:6.0.3 --aimed ../../verbier/aimed.json --against 6.0.2 --json "$RUNNER_TEMP/aimed.json" || test -s "$RUNNER_TEMP/aimed.json"; }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: results, path: "${{ runner.temp }}/*.json", if-no-files-found: ignore }

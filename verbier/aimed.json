@@ -1,0 +1,22 @@
+[
+  {"method":"GET","path":"/","headers":{"Accept":"application/json"},"why":"Asks for the top folder's file list as data, where folders may stop being listed before files and their type label changes."},
+  {"method":"GET","path":"/","headers":{"Accept":"text/html,application/json;q=0.9"},"why":"A browser-style request that also accepts data, which should still get the list as data."},
+  {"method":"GET","path":"/","headers":{"Accept":"text/html"},"why":"Asks for the top folder's file list as a web page, which now has a new look, new link labels and possibly a new order."},
+  {"method":"GET","path":"/","headers":{"Accept":"*/*"},"why":"Asks for the top folder's list the way command-line tools usually do."},
+  {"method":"GET","path":"/","headers":{"Accept":"Application/JSON"},"why":"Asks for the list as data but writes the format name in capitals."},
+  {"method":"GET","path":"/","headers":{"Accept":""},"why":"Asks for the top folder's list with an empty format preference."},
+  {"method":"HEAD","path":"/","why":"Asks only for the headers of the top folder's list, where the page size may have changed."},
+  {"method":"HEAD","path":"/","headers":{"Accept":"application/json"},"why":"Asks only for the headers of the top folder's list as data."},
+  {"method":"GET","path":"/single-directory","headers":{"Accept":"application/json"},"why":"Lists a folder holding one file as data, including the link back up to the parent folder."},
+  {"method":"GET","path":"/single-directory/","headers":{"Accept":"application/json"},"why":"The same one-file folder listed as data, with a slash at the end of the address."},
+  {"method":"GET","path":"/single-directory/","why":"The one-file folder shown as a web page, with a slash at the end of the address."},
+  {"method":"GET","path":"/special-directory","headers":{"Accept":"application/json"},"why":"Lists as data a folder whose only file is not an index page."},
+  {"method":"GET","path":"/special-directory/","why":"Shows a folder holding one markdown file as a web page."},
+  {"method":"GET","path":"/symlinks","headers":{"Accept":"application/json"},"why":"Lists as data a folder of shortcut links, where the file types and order may differ."},
+  {"method":"GET","path":"/symlinks/","why":"Shows the folder of shortcut links as a web page, with a slash at the end."},
+  {"method":"GET","path":"/?foo=bar","headers":{"Accept":"application/json"},"why":"Lists the top folder as data with an extra query string added."},
+  {"method":"GET","path":"/does-not-exist","headers":{"Accept":"application/json"},"why":"Asks as data for a page that does not exist, to check the error reply is unchanged."},
+  {"method":"GET","path":"/does-not-exist/","why":"Asks for a missing folder as a web page, to check the not-found page is unchanged."},
+  {"method":"GET","path":"/directory/","headers":{"Accept":"application/json"},"why":"Asks as data for a folder that has an index page, which should still serve that page instead of a list."},
+  {"method":"GET","path":"/symlinks/package.json","headers":{"Accept":"application/json"},"why":"Reads a file reached through a shortcut link, where the app's version number has changed."}
+]

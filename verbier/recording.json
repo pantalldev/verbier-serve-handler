@@ -1,0 +1,78 @@
+[
+ {
+  "method": "GET",
+  "path": "/"
+ },
+ {
+  "method": "GET",
+  "path": "/.dotfile"
+ },
+ {
+  "method": "GET",
+  "path": "/404.html"
+ },
+ {
+  "method": "GET",
+  "path": "/another-directory"
+ },
+ {
+  "method": "GET",
+  "path": "/another-directory/index.htm"
+ },
+ {
+  "method": "GET",
+  "path": "/clean-file.html"
+ },
+ {
+  "method": "GET",
+  "path": "/directory"
+ },
+ {
+  "method": "GET",
+  "path": "/directory/index.html"
+ },
+ {
+  "method": "GET",
+  "path": "/docs.md"
+ },
+ {
+  "method": "GET",
+  "path": "/object.json"
+ },
+ {
+  "method": "GET",
+  "path": "/public-folder.test"
+ },
+ {
+  "method": "GET",
+  "path": "/public-folder.test/index.html"
+ },
+ {
+  "method": "GET",
+  "path": "/secret"
+ },
+ {
+  "method": "GET",
+  "path": "/single-directory"
+ },
+ {
+  "method": "GET",
+  "path": "/single-directory/content.txt"
+ },
+ {
+  "method": "GET",
+  "path": "/special-directory"
+ },
+ {
+  "method": "GET",
+  "path": "/special-directory/not-an-index.md"
+ },
+ {
+  "method": "GET",
+  "path": "/symlinks"
+ },
+ {
+  "method": "GET",
+  "path": "/symlinks/package.json"
+ }
+]
